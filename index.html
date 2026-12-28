@@ -176,20 +176,20 @@ function koule(sil,po,pn,t){
   const u=cf*Math.sin(a)*Math.sin(z.f)*.9,co=Math.cos(u)*D,si=Math.sin(u)*D;g.setTransform(co,si,-si,co,x*D,yy*D);g.drawImage(skvrna(P[Math.floor(z.r*31)%P.length]),-v*.8,-v/2,v*1.6,v)}
  g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
  if(ky<-r)return;
- const q2=Math.ceil(r*1.12)+4,kq=Math.min(D,1.5),k2=cas+t*9;if(Math.abs(k2-kCas)>.012||kC.r!==r||stop){kCas=k2;kC.r=r;const n=Math.ceil(q2*2*kq);for(const c of[kA,kT])if(c.canvas.width!==n)c.canvas.width=c.canvas.height=n;kC.width=kC.height=n;kA.setTransform(1,0,0,1,0,0);kA.clearRect(0,0,n,n);kA.setTransform(kq,0,0,kq,0,0);kresliKouli(kA,r,q2,q2,po,pn,t);rozlozKouli(kC.getContext('2d'),n,r*kq)}
+ const q2=Math.ceil(r)+2,kq=Math.min(D,1.5),k2=cas+t*9;if(Math.abs(k2-kCas)>(Math.abs(vr)>.4?.012:Dm<2?.05:.03)||kC.r!==r||stop){kCas=k2;kC.r=r;const n=Math.ceil(q2*2*kq);for(const c of[kA,...kS,kG])if(c.canvas.width!==n)c.canvas.width=c.canvas.height=n;if(Math.abs(k2-kFas)>(Math.abs(vr)>.4?.012:.06)||kA.r!==r||stop){kFas=k2;kA.r=r;kA.setTransform(1,0,0,1,0,0);kA.fillStyle='#000';kA.fillRect(0,0,n,n);kA.setTransform(kq,0,0,kq,0,0);kresliKouli(kA,r,q2,q2,po,pn,t);kS.forEach((c,i)=>{c.globalCompositeOperation='copy';c.drawImage(kA.canvas,0,0);c.globalCompositeOperation='multiply';c.fillStyle=['#f00','#0f0','#00f'][i];c.fillRect(0,0,n,n)})}rozlozKouli(kG,n,r*kq)}
  g.strokeStyle='#8a8494';g.lineWidth=2;g.beginPath();g.moveTo(kx,0);g.lineTo(kx,ky-r);g.stroke();g.drawImage(kC,kx-q2,ky-q2,q2*2,q2*2)}
-const kC=document.createElement('canvas'),kA=plat(),kT=plat();let kCas=-9;
+const kG=plat(),kC=kG.canvas,kA=plat(),kS=[plat(),plat(),plat()];let kCas=-9,kFas=-9;
 // chromatická aberace koule: barvy se rozcházejí směrem k okraji jako přes objektiv a pulzují v tempu trance:
 // 138 úderů za minutu, na každý úder měkký náběh a dozvuk, první ze čtyř je o málo silnější; obrys koule zůstává čistý
 const uder=()=>{if(stop)return .5;const b=t0/1000*138/60,f=b%1;const n=Math.min(1,f/.22);return .22+(Math.floor(b)%4?.72:.88)*n*n*(3-2*n)*Math.exp(-3*Math.max(0,f-.22))};
 function rozlozKouli(o,n,r){
- const e=uder(),ox=r*.036*e*(vr<-.3?-1:1),oy=r*.008*e;o.globalCompositeOperation='lighter';
- for(const[b,z,q]of[['#f00',1+.022*e,1],['#0f0',1,0],['#00f',1-.022*e,-1]]){const v=n*z,x=(n-v)/2+ox*q,yy=(n-v)/2+oy*q;
-  kT.globalCompositeOperation='copy';kT.drawImage(kA.canvas,x,yy,v,v);kT.globalCompositeOperation='multiply';kT.fillStyle=b;kT.fillRect(0,0,n,n);kT.globalCompositeOperation='destination-in';kT.drawImage(kA.canvas,x,yy,v,v);o.drawImage(kT.canvas,0,0)}
+ const e=uder(),ox=r*.036*e*(vr<-.3?-1:1),oy=r*.008*e;o.globalCompositeOperation='copy';o.fillStyle='#000';o.fillRect(0,0,n,n);o.globalCompositeOperation='lighter';
+ for(const[b,z,q]of[[kS[0].canvas,1+.022*e,1],[kS[1].canvas,1,0],[kS[2].canvas,1-.022*e,-1]]){const v=n*z,x=(n-v)/2+ox*q,yy=(n-v)/2+oy*q;
+  o.drawImage(b,x,yy,v,v)}
  // rozklad přes ztlumenou původní kouli, ať není kontrastní; ke kraji koule tmavne a obrys se měkce rozplyne
  const h=n/2,kr=(a,b)=>{const l=o.createRadialGradient(h,h,r*a,h,h,r*b);return l};
  o.globalCompositeOperation='source-over';o.globalAlpha=.28;o.drawImage(kA.canvas,0,0);o.globalAlpha=1;
- let l=kr(.5,1);l.addColorStop(0,'#06040a00');l.addColorStop(.6,'#06040a48');l.addColorStop(1,'#06040ad8');o.globalCompositeOperation='source-atop';o.fillStyle=l;o.fillRect(0,0,n,n);
+ let l=kr(.5,1);l.addColorStop(0,'#06040a00');l.addColorStop(.6,'#06040a48');l.addColorStop(1,'#06040ad8');o.fillStyle=l;o.fillRect(0,0,n,n);
  l=kr(.95,1);l.addColorStop(0,'#000');l.addColorStop(1,'#0000');o.globalCompositeOperation='destination-in';o.fillStyle=l;o.fillRect(0,0,n,n)}
 function kresliKouli(g,r,kx,ky,po,pn,t){
  g.fillStyle='#08060c';g.beginPath();g.arc(kx,ky,r,0,7);g.fill();
