@@ -26,7 +26,7 @@ header nav a{text-decoration:none;padding:9px 0;white-space:nowrap;border-bottom
 header nav a:hover,header nav a.tu{border-color:var(--c)}
 button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;padding:12px}
 button svg{display:block;width:15px;height:15px;margin:auto;fill:currentColor}
-main{position:relative;z-index:1;pointer-events:none;text-shadow:0 0 16px #050308,0 0 5px #050308,0 0 2px #050308}main a,main .gal{pointer-events:auto}
+main{position:relative;z-index:1;pointer-events:none;text-shadow:0 0 16px #050308,0 0 5px #050308,0 0 2px #050308}main :is(a,h1,h2,p,li,dd,.gal){pointer-events:auto}
 section{position:relative;min-height:100vh;min-height:100svh;padding:76px var(--g) 64px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;text-transform:uppercase}
 h1{font-size:clamp(22px,2.3vw,34px);line-height:1.35;letter-spacing:.02em;max-width:17em;text-wrap:balance}
@@ -38,22 +38,25 @@ ol{list-style:none;margin:44px 0 0;padding:0;max-width:640px}
 ol li{display:grid;grid-template-columns:6em 1fr auto;gap:0 20px;align-items:baseline;padding:20px 0;border-top:1px solid #ffffff40}ol li:last-child{border-bottom:1px solid #ffffff40}
 ol b{font:400 clamp(18px,1.5vw,22px)/1.3 Anton,Impact,sans-serif;letter-spacing:.03em}ol .d{opacity:.85}
 .tx{margin-top:32px;max-width:400px}.tx p{margin:0}.tx p+p{margin-top:16px}
-#cocka{position:fixed;left:0;top:0;z-index:2;pointer-events:none;visibility:hidden}
+#cocka{position:fixed;left:0;top:0;z-index:1;pointer-events:none;visibility:hidden}
 main i{font-style:normal}
 #vid{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 #galerie{padding-left:0;padding-right:0}#galerie h2{padding-left:var(--g)}
-.gal{display:flex;gap:clamp(20px,3.2vw,52px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--g);padding:44px var(--g) 30px;align-items:flex-start;scrollbar-color:#fff #0000}
+.gal{display:flex;gap:clamp(20px,3.2vw,52px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--g);padding:44px var(--g) 30px;align-items:flex-start;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.galw{position:relative}.pos{position:absolute;z-index:2;-webkit-mask:linear-gradient(#0000,#000 18% 82%,#0000);mask:linear-gradient(#0000,#000 18% 82%,#0000);top:0;height:100%;right:0;width:clamp(56px,9vw,130px);padding:0;border:0;color:#fff;background:linear-gradient(90deg,#05030800,#050308c8);cursor:pointer;pointer-events:auto;display:grid;place-items:center}.pos.zpet{right:auto;left:0;background:linear-gradient(270deg,#05030800,#050308c8)}.pos[hidden]{display:none}
+.pos svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #050308);transition:transform .2s,stroke .2s}.pos:hover svg{transform:translateX(5px)}.zpet:hover svg{transform:translateX(-5px)}.pos:focus-visible{outline-offset:-4px}
 .gal figure{margin:calc(var(--i)*22px) 0 0;flex:none;scroll-snap-align:start}figure img{display:block;height:clamp(150px,100svh - 365px,440px);width:auto;max-width:80vw;object-fit:cover}
 figcaption{font-size:13px;letter-spacing:.02em;padding-top:10px;opacity:.85}
 .bt{align-self:flex-start;display:inline-block;margin-top:28px;border:1px solid currentColor;color:#fff;text-decoration:none;font-size:16px;letter-spacing:.03em;padding:11px 24px;transition:background .2s,color .2s}.bt:hover{background:#fff;color:#000}
-#kontakt dl{display:grid;grid-template-columns:repeat(4,auto);gap:22px 60px;margin:36px 0 0;justify-content:start}dt{opacity:.75;font-size:14px}dd{margin:0;font-size:17px}
+.em{display:flex;gap:0 48px;font-size:17px}.em a{white-space:nowrap;text-decoration:none;transition:color .2s}.em a:hover,.em a:focus-visible{color:var(--c)}.ko{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 48px;margin:36px 0 0}#adresa{margin:0;font-size:17px}dt{opacity:.75;font-size:14px}dd{margin:0;font-size:17px}
+.site{display:flex;gap:8px;margin:0 0 -8px -9px}.site a{display:grid;place-items:center;width:44px;height:44px}.site svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;filter:drop-shadow(0 0 5px #050308);transition:stroke .2s}.site a:hover svg,.site a:focus-visible svg{stroke:var(--c)}
 .pz{margin:40px 0 0;font-size:14px;opacity:.75}
-#zd{position:fixed;z-index:4;right:var(--g);bottom:16px;font-size:13px;opacity:.85;margin:0;text-shadow:0 0 6px #000,0 0 2px #000;pointer-events:none}
+#zd{position:fixed;z-index:4;right:var(--g);bottom:16px;font-size:13px;opacity:.85;margin:0;text-shadow:0 0 6px #000,0 0 2px #000}
 @media(max-width:760px){
  header{padding:4px 6px 20px 16px;gap:4px}header img{display:none}header nav{gap:15px;margin:0;flex:1;font-size:15px;letter-spacing:0}
  ol li{grid-template-columns:1fr auto;padding:16px 0}ol .n{grid-column:1/-1;grid-row:2}
  .tx{max-width:300px}
- #kontakt dl{grid-template-columns:1fr 1fr;gap:20px 24px}dd{font-size:16px}
+ .ko{gap:16px 32px}.em{display:grid;font-size:16px}#adresa{font-size:16px;flex-basis:100%}dd{font-size:16px}
  .gal figure{margin-top:calc(var(--i)*12px)}figure img{height:clamp(150px,100svh - 330px,42vh)}}
 </style></head><body>
 <canvas id="st" aria-hidden="true"></canvas>
@@ -66,14 +69,18 @@ figcaption{font-size:13px;letter-spacing:.02em;padding-top:10px;opacity:.85}
 <li style="--i:1"><span class="d">pá 22. 1.</span><b class="n">LOTTA</b><span></span></li>
 <li style="--i:2"><span class="d">pá 29. 1.</span><b class="n">ATEMOS w/ MODETECH</b><span>21:00, 150 Kč</span></li></ol></section>
 <section id="klub"><h2>O klubu</h2><div class="tx"><p>Koncerty, DJ sety, kvízy a další akce.</p><p>Muraly a neony v klubu vytvořili Adam Bláha a Michal Škapa. Otevřeno je podle programu.</p></div></section>
-<section id="galerie"><h2>Galerie</h2><div class="gal" tabindex="0" aria-label="Fotky z klubu"></div></section>
+<section id="galerie"><h2>Galerie</h2><div class="galw"><div class="gal" tabindex="0" aria-label="Fotky z klubu"></div><button class="pos zpet" aria-label="Předchozí fotky" hidden><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button class="pos" aria-label="Další fotky"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></section>
 <section id="pronajem"><h2>Pronájem</h2><div class="tx"><p>Prostor pro pořadatele, firmy i soukromé oslavy.</p><a class="bt" href="#kontakt">Napište nám</a></div></section>
-<section id="kontakt"><h2>Kontakt</h2><dl id="adresa"><div><dt>Adresa</dt><dd>nám. Dr. E. Beneše 284/3, Ostrava</dd></div><div><dt>E-mail a telefon</dt><dd>doplníme</dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/etazbar">etazbar</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/etaz_klub/">etaz_klub</a></dd></div></dl><p class="pz">Pracovní ukázka, texty nejsou konečné.</p></section>
-</main><video id="vid" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="cocka" aria-hidden="true"></canvas><p id="zd"></p>
+<section id="kontakt" aria-label="Kontakt"><div class="ko"><p id="adresa">nám. Dr. E. Beneše 284/3, Ostrava</p><div class="em"><a href="mailto:etaz@etaz.cz">etaz@etaz.cz</a><a href="tel:+420723625411">+420 723 625 411</a></div><div class="site"><a href="https://www.instagram.com/etaz_klub/" aria-label="Instagram etaz_klub" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".6"/></svg></a><a href="https://www.facebook.com/etazbar" aria-label="Facebook etazbar" title="Facebook"><svg viewBox="0 0 24 24"><path d="M10 21.5v-8.3H7V9.7h3V7.2C10 4 11.8 2.5 14.5 2.5H17v3.3h-1.8c-1.2 0-1.7.6-1.7 1.7v2.2h3.3l-.5 3.5h-2.8v8.3z"/></svg></a></div></div></section>
+<canvas id="cocka" aria-hidden="true"></canvas></main><video id="vid" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><p id="zd"></p>
 <script>{
 const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 $('.gal').innerHTML=[['g1',720,960,'DJ za pultem','Low End Culture'],['g2',1440,960,'Siluety na pódiu v modrém světle','@reverb_reverb'],['g3',1443,960,'Koncert v oranžovém světle','Full Moon, Anet Jursová'],['g4',720,960,'Živý set u LED stěny','@mechoz.official'],['g5',960,960,'Muraly a neonové lampiony','@neomidj'],['g6',1440,958,'Publikum při koncertu','@anetjursova'],['g7',764,960,'Ruka na gramofonu','@vanatur'],['g8',720,960,'Zpěvák nad publikem','@fullmoon_mag']].map(([f,w,h,a,z],i)=>`<figure style="--i:${i%4}"><img src="img/${f}.webp" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${a}"><figcaption>Foto: ${z}</figcaption></figure>`).join('');
 // nadpisy po písmenech: přijíždějí jako schody a srovnají se
+// pole u okrajů galerie posune fotky o tolik, kolik se jich vejde; na konci zmizí
+{const G=$('.gal'),[zp,da]=document.querySelectorAll('.pos'),stav=()=>{zp.hidden=G.scrollLeft<8;da.hidden=G.scrollLeft>G.scrollWidth-G.clientWidth-8},o=k=>{const F=[...G.children].map(f=>f.offsetLeft-G.children[0].offsetLeft),x=G.scrollLeft,m=G.clientWidth*.75;
+ const c=k>0?F.filter(f=>f>x+8&&f<=x+m).pop()??F.find(f=>f>x+8):F.find(f=>f<x-8&&f>=x-m)??F.filter(f=>f<x-8).pop();G.scrollTo({left:c??(k>0?1e6:0),behavior:stop?'auto':'smooth'})};
+ da.onclick=()=>o(1);zp.onclick=()=>o(-1);G.addEventListener('scroll',stav,{passive:true});addEventListener('resize',stav);stav()}
 const hs=[...document.querySelectorAll('h2')].map(h=>{const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map(c=>`<span aria-hidden="true">${c}</span>`).join('');return{h,s:[...h.children]}});
 const cv=$('#st'),g=cv.getContext('2d',{alpha:false});
 let W=1,H=1,V=1,D=1,mx=1,y=scrollY,cas=0,stop=false,rot=0,vr=0,zap=-1; // zap = kdy se začal rozsvěcet neon, -1 = ještě ne
@@ -86,12 +93,12 @@ const vchod=nacti('vchod');let zmena=true;
 const vi=$('#vid'),zab=[[2.8,'LTD & Lowcash'],[6.2,'Dan Haward, Supreme Raves'],[9.47,'Sjetylka'],[12.47,'LTD & Lowcash'],[15.47,'Dan Haward, Supreme Raves'],[17.5,'Sjetylka'],[99,'Dan Haward, Supreme Raves']];let vidi=false,plakat=null;vi.muted=true;
 // a, b = střed záběru a přiblížení na začátku a na konci scény; m = totéž pro telefon na výšku
 const S=[
- {e:'#vchod',i:vchod,a:[.6,.31,1],b:[.42,.78,1.22],ma:[.645,.33,1.42],mb:[.42,.76,1.5],dim:.08,lesk:0,b1:'#ff2438',pal:['#ff3040','#ff6a4a'],z:'Zažít Ostravu jinak'},
+ {e:'#vchod',i:vchod,a:[.6,.31,1],b:[.42,.78,1.22],ma:[.645,.33,1.42],mb:[.42,.76,1.5],dim:.08,lesk:0,b1:'#ff2438',pal:['#ff3040','#ff6a4a']},
  {e:'#program',i:nacti('sal'),a:[.5,.62,1.2],b:[.5,.34,1],ma:[.5,.6,1.25],mb:[.62,.4,1.1],dim:.66,lesk:.7,b1:'#3fc8ff',pal:['#7fe0ff','#3d8bff','#b48cff']},
  {e:'#klub',film:1,i:null,a:[.5,.5,1.06],b:[.5,.5,1],ma:[.5,.5,1.04],mb:[.5,.5,1],dim:.3,lesk:.8,b1:'#ff3b6b',pal:['#ff5a7a','#ff9a5a','#b46cff']},
  {e:'#galerie',i:null,dim:0,lesk:1.25,b1:'#7d5cff',pal:['#5f8bff','#a06bff','#ff4f8f']},
  {e:'#pronajem',i:nacti('pronajem'),a:[.35,.5,1.2],b:[.6,.45,1.02],ma:[.25,.5,1.05],mb:[.7,.5,1.05],dim:.55,lesk:.8,b1:'#e25cff',pal:['#ff6ad5','#b06bff','#ff7a6a'],z:'Sjetylka'},
- {e:'#kontakt',i:vchod,a:[.42,.78,1.22],b:[.6,.31,1],ma:[.42,.76,1.5],mb:[.645,.33,1.42],dim:.08,lesk:0,b1:'#ff2438',pal:['#ff3040','#ff6a4a'],z:'Zažít Ostravu jinak'}];
+ {e:'#kontakt',i:vchod,a:[.42,.78,1.22],b:[.6,.31,1],ma:[.42,.76,1.5],mb:[.645,.33,1.42],dim:.08,lesk:0,b1:'#ff2438',pal:['#ff3040','#ff6a4a']}];
 S.forEach(s=>{s.el=$(s.e);if(s.i&&s.i!==vchod)cekaji.push(s.i)});
 // výřez neonu s měkkým okrajem, zesiluje jeho světlo
 const N=[.42,.17,.46,.24],nc=document.createElement('canvas');
@@ -161,7 +168,7 @@ const skv={};function skvrna(c){if(skv[c])return skv[c];const k=document.createE
 function koule(sil,po,pn,t){
  const r=Math.min(W,H)*(W<760?.12:.13),kx=W*(W<760?.8:.84),ky=mix(-r*1.5,H*(W<760?.2:.27),ease(cl(sil))),R=Math.max(W,H)*.42;
  g.globalCompositeOperation='lighter';
- for(const z of Z){const a=z.o+rot,cf=Math.cos(z.f),dz=cf*Math.cos(a);if(dz<.13)continue;
+ for(const z of Z){const a=z.o-rot,cf=Math.cos(z.f),dz=cf*Math.cos(a);if(dz<.13)continue; // odrazy dopadají na zeď za koulí, jdou proto proti pohybu její přední strany
   let x=kx+cf*Math.sin(a)/dz*R,yy=ky+(Math.sin(z.f)+.12)/dz*R;if(x<-60||yy<-60||x>W+60||yy>H+60)continue;
   const v=Math.min(2.6,.75/dz)*(W<760?26:40)*(.6+.6*z.r);
   if(mys.s>.02){const ex=x-mys.x,ey=yy-mys.y,l=Math.hypot(ex,ey)||1,o=mys.s*110*Math.exp(-(l*l)/22000);x+=ex/l*o;yy+=ey/l*o}
@@ -169,9 +176,21 @@ function koule(sil,po,pn,t){
   const u=cf*Math.sin(a)*Math.sin(z.f)*.9,co=Math.cos(u)*D,si=Math.sin(u)*D;g.setTransform(co,si,-si,co,x*D,yy*D);g.drawImage(skvrna(P[Math.floor(z.r*31)%P.length]),-v*.8,-v/2,v*1.6,v)}
  g.setTransform(D,0,0,D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
  if(ky<-r)return;
- const kq=Math.min(D,1.5),k2=cas+t*9;if(Math.abs(k2-kCas)>.045||kC.r!==r||stop){kCas=k2;kC.r=r;kC.width=kC.height=Math.ceil((r*2+4)*kq);const G=kC.getContext('2d');G.setTransform(kq,0,0,kq,0,0);kresliKouli(G,r,r+2,r+2,po,pn,t)}
- g.strokeStyle='#8a8494';g.lineWidth=2;g.beginPath();g.moveTo(kx,0);g.lineTo(kx,ky-r);g.stroke();g.drawImage(kC,kx-r-2,ky-r-2,r*2+4,r*2+4)}
-const kC=document.createElement('canvas');let kCas=-9;
+ const q2=Math.ceil(r*1.12)+4,kq=Math.min(D,1.5),k2=cas+t*9;if(Math.abs(k2-kCas)>.012||kC.r!==r||stop){kCas=k2;kC.r=r;const n=Math.ceil(q2*2*kq);for(const c of[kA,kT])if(c.canvas.width!==n)c.canvas.width=c.canvas.height=n;kC.width=kC.height=n;kA.setTransform(1,0,0,1,0,0);kA.clearRect(0,0,n,n);kA.setTransform(kq,0,0,kq,0,0);kresliKouli(kA,r,q2,q2,po,pn,t);rozlozKouli(kC.getContext('2d'),n,r*kq)}
+ g.strokeStyle='#8a8494';g.lineWidth=2;g.beginPath();g.moveTo(kx,0);g.lineTo(kx,ky-r);g.stroke();g.drawImage(kC,kx-q2,ky-q2,q2*2,q2*2)}
+const kC=document.createElement('canvas'),kA=plat(),kT=plat();let kCas=-9;
+// chromatická aberace koule: barvy se rozcházejí směrem k okraji jako přes objektiv a pulzují v tempu trance:
+// 138 úderů za minutu, na každý úder měkký náběh a dozvuk, první ze čtyř je o málo silnější; obrys koule zůstává čistý
+const uder=()=>{if(stop)return .5;const b=t0/1000*138/60,f=b%1;const n=Math.min(1,f/.22);return .22+(Math.floor(b)%4?.72:.88)*n*n*(3-2*n)*Math.exp(-3*Math.max(0,f-.22))};
+function rozlozKouli(o,n,r){
+ const e=uder(),ox=r*.036*e*(vr<-.3?-1:1),oy=r*.008*e;o.globalCompositeOperation='lighter';
+ for(const[b,z,q]of[['#f00',1+.022*e,1],['#0f0',1,0],['#00f',1-.022*e,-1]]){const v=n*z,x=(n-v)/2+ox*q,yy=(n-v)/2+oy*q;
+  kT.globalCompositeOperation='copy';kT.drawImage(kA.canvas,x,yy,v,v);kT.globalCompositeOperation='multiply';kT.fillStyle=b;kT.fillRect(0,0,n,n);kT.globalCompositeOperation='destination-in';kT.drawImage(kA.canvas,x,yy,v,v);o.drawImage(kT.canvas,0,0)}
+ // rozklad přes ztlumenou původní kouli, ať není kontrastní; ke kraji koule tmavne a obrys se měkce rozplyne
+ const h=n/2,kr=(a,b)=>{const l=o.createRadialGradient(h,h,r*a,h,h,r*b);return l};
+ o.globalCompositeOperation='source-over';o.globalAlpha=.28;o.drawImage(kA.canvas,0,0);o.globalAlpha=1;
+ let l=kr(.5,1);l.addColorStop(0,'#06040a00');l.addColorStop(.6,'#06040a48');l.addColorStop(1,'#06040ad8');o.globalCompositeOperation='source-atop';o.fillStyle=l;o.fillRect(0,0,n,n);
+ l=kr(.95,1);l.addColorStop(0,'#000');l.addColorStop(1,'#0000');o.globalCompositeOperation='destination-in';o.fillStyle=l;o.fillRect(0,0,n,n)}
 function kresliKouli(g,r,kx,ky,po,pn,t){
  g.fillStyle='#08060c';g.beginPath();g.arc(kx,ky,r,0,7);g.fill();
  const h=Math.PI/30*.86;
@@ -206,9 +225,12 @@ let t0=0,id=0;
 let lichy=0;
 function krok(t){id=requestAnimationFrame(krok);
  const sn=(t-tp)/1000;tp=t;if(sn<.2&&cas>3){pom=mix(pom,sn,.03);if(pom>.027){pom=.012;if(co.on&&jak>.6)jak*=.7;else if(Dm>1){Dm=Math.max(1,Math.min(D,Dm)*.75);rozmer()}}}
- if(!zmena&&Math.abs(scrollY-y)<.3&&Math.abs(mys.c-mys.s)<.02&&Math.hypot(mys.x-co.x,mys.y-co.y)*mys.s<.5&&(zap<0||cas-zap>2.2)&&(lichy^=1))return;zmena=false; // v klidu stačí polovina snímků, šetří baterii
+ if(!zmena&&Math.abs(scrollY-y)<.3&&Math.abs(mys.c-mys.s)<.02&&Math.abs(vr)<.06&&Math.hypot(mys.x-co.x,mys.y-co.y)*mys.s<.5&&(zap<0||cas-zap>2.2)&&(lichy^=1))return;zmena=false; // v klidu stačí polovina snímků, šetří baterii
  const dl=(t-t0)/1000,d=Math.min(.05,dl);t0=t;cas+=d;const m=y;y+=(scrollY-y)*(1-Math.exp(-Math.min(dl,.2)*9));if(Math.abs(scrollY-y)<.3)y=scrollY;
- vr+=((y-m)/H*3-vr)*.15;rot+=d*.16+vr*.09;mys.s+=(mys.c-mys.s)*(1-Math.exp(-d*6));kresli()}
+ 
+ // koule: rolování ji roztočí ve směru pohybu, po zastavení asi dvě sekundy dobíhá
+ const cv2=cl((y-m)/H/Math.max(d,.004)*2.6,-3.5,3.5);vr+=(cv2-vr)*(1-Math.exp(-d*(Math.abs(cv2)>Math.abs(vr)?14:1.3)));rot+=Math.max(-.06,Math.min(.06,d*(.16+vr))); // zrcátka jsou od sebe .21 rad; větší krok na snímek by oko vidělo jako otáčení opačným směrem
+ mys.s+=(mys.c-mys.s)*(1-Math.exp(-d*6));kresli()}
 const jed=()=>{cancelAnimationFrame(id);if(stop){y=scrollY;kresli()}else{t0=performance.now();id=requestAnimationFrame(krok)}};
 addEventListener('scroll',()=>{if(stop){y=scrollY;kresli()}},{passive:true});
 const b=$('#klid');b.onclick=()=>{stop=!stop;b.title=stop?'Spustit pohyb':'Zastavit pohyb';b.setAttribute('aria-label',b.title);b.querySelector('path').setAttribute('d',stop?'M5 3l12 7-12 7z':'M4 3h4v14H4zM12 3h4v14h-4z');jed();hraj()};
